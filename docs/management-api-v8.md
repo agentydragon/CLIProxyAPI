@@ -27,6 +27,13 @@ The endpoint and its header use the same authenticated request snapshot. The
 identity is distinct from the Home node identifier: Home config updates do not
 replace the local runtime identity.
 
+Optional browser OIDC login is available for v8 when configured through
+`MANAGEMENT_OIDC_*` environment variables. See [management OIDC](management-oidc.md)
+for configuration and security details. The `/oidc/session`, `/oidc/login`, and
+`/oidc/callback` routes do not require a management key; `/oidc/logout` requires the
+browser CSRF header. OIDC cookies authenticate v8 management requests only; v0
+continues to require a management key.
+
 ## Configuration endpoints
 
 All paths below are relative to `/v8/management`.
